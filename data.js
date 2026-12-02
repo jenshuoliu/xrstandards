@@ -235,5 +235,6 @@ window.XRSTAND = {
 
   links: {
     contact: "contact@xrstandards.org",
+    youtube: "https://www.youtube.com/@xrstandards",
   },
 };

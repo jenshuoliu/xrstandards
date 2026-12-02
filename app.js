@@ -186,9 +186,11 @@
   const L = D.links || {};
   $("about-links").innerHTML = [
     L.contact && `<a href="mailto:${esc(L.contact)}">${esc(L.contact)}</a>`,
+    L.youtube && `<a href="${esc(L.youtube)}">YouTube channel</a>`,
   ]
     .filter(Boolean)
     .join(" · ");
+  if (L.youtube) $("youtube-note").innerHTML = `Watch talks on the <a href="${esc(L.youtube)}">XRStand YouTube channel →</a>`;
   $("about-contact").hidden = !$("about-links").innerHTML;
   $("year").textContent = new Date().getFullYear();
 })();
