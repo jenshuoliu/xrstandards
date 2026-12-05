@@ -21,11 +21,15 @@
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
 
+  // An event without its own page yet links to its committee page instead.
+  const link = (e) => e.url || e.committee;
+  const when = (e) => e.dateText || fmtDate(e.date);
+
   if (upcoming) {
     $("next-event").innerHTML = `
       <span class="badge">Upcoming</span>
-      <a href="${esc(upcoming.url)}">${esc(upcoming.title)}</a>
-      <span class="muted">${fmtDate(upcoming.date)} · ${esc(upcoming.venue)}</span>`;
+      <a href="${esc(link(upcoming))}">${esc(upcoming.title)}</a>
+      <span class="muted">${esc(when(upcoming))} · ${esc(upcoming.venue)}</span>`;
   } else {
     $("next-event").remove();
   }
@@ -38,12 +42,12 @@
     <article class="event">
       <div class="event-year">${e.date.slice(0, 4)}<span>${esc(e.short.replace(/\s*\d{4}$/, ""))}</span></div>
       <div class="event-body">
-        <p class="event-meta">${esc(e.format)} · ${esc(e.venue)} · ${fmtDate(e.date)}</p>
-        <h3><a href="${esc(e.url)}">${esc(e.title)}</a></h3>
+        <p class="event-meta">${esc(e.format)} · ${esc(e.venue)} · ${esc(when(e))}</p>
+        <h3><a href="${esc(link(e))}">${esc(e.title)}</a></h3>
         <p>${esc(e.summary)}</p>
         ${e.people ? `<p class="muted small">${esc(e.people)}</p>` : ""}
         <div class="event-actions">
-          <a class="btn" href="${esc(e.url)}">Event page →</a>
+          ${e.url ? `<a class="btn" href="${esc(e.url)}">Event page →</a>` : ""}
           ${e.committee ? `<a class="btn ghost" href="${esc(e.committee)}">Committee</a>` : ""}
           ${countFor(e.id) ? `<button class="btn ghost" data-event="${esc(e.id)}">${countFor(e.id)} resource${countFor(e.id) === 1 ? "" : "s"}</button>` : ""}
         </div>
@@ -170,7 +174,7 @@
         <div><p class="voice-label">From panelists · <a href="ieeevr2026/">IEEE VR 2026 panel</a></p>${bullets(t.panelists || [])}</div>
         <div><p class="voice-label">From community</p>${bullets(t.community || [])}</div>
       </div>
-      ${evs.length ? `<p class="voice-label">Events</p><p class="theme-events">${evs.map((e) => `<a href="${esc(e.url)}">${esc(e.short)} ${esc(e.format)}</a>`).join("")}</p>` : ""}
+      ${evs.length ? `<p class="voice-label">Events</p><p class="theme-events">${evs.map((e) => `<a href="${esc(link(e))}">${esc(e.short)} ${esc(e.format)}</a>`).join("")}</p>` : ""}
       <p class="voice-label">Talks, papers &amp; recordings</p>
       <ul class="resource-list">${res.map(resourceItem).join("")}</ul>`;
     panel.hidden = false;

@@ -7,6 +7,9 @@
  *   short:      short label, e.g. "ISMAR 2025"
  *   committee:  link to that conference's standardization committee page
  *               (membership differs each time)
+ *   url:        event page; optional — without it the event links to `committee`
+ *   dateText:   optional label shown instead of `date` (e.g. while the date is
+ *               TBA; `date` is then only used for sorting)
  * resources: papers / standards / recordings / slides / talks
  *   type:   "paper" | "talk" | "recording" | "slides" | "standard"
  *   event:  optional event id this resource belongs to
@@ -19,6 +22,18 @@
  */
 window.XRSTAND = {
   events: [
+    {
+      id: "ieeevr2027",
+      short: "IEEE VR 2027",
+      title: "XRStand at IEEE VR 2027",
+      format: "Event TBA",
+      venue: "IEEE VR 2027",
+      date: "2027-03-01", // placeholder for sorting; replace once the date is set
+      dateText: "Date TBA",
+      committee: "https://ieeevr.org/2027/committees/standardization-committee/",
+      summary: "Details to be announced. See the IEEE VR 2027 Standardization Committee page for updates.",
+      people: "Organized by the IEEE VR 2027 Standardization Committee",
+    },
     {
       id: "ismar2026",
       short: "ISMAR 2026",
