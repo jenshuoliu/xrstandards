@@ -26,13 +26,15 @@ window.XRSTAND = {
       id: "ieeevr2027",
       short: "IEEE VR 2027",
       title: "XRStand at IEEE VR 2027",
-      format: "Event TBA",
-      venue: "IEEE VR 2027",
-      date: "2027-03-01", // placeholder for sorting; replace once the date is set
-      dateText: "Date TBA",
+      format: "Activities TBA",
+      venue: "IEEE VR 2027, Melbourne, Australia",
+      date: "2027-02-27", // conference start; set to the event day once announced
+      dateText: "February 27 – March 3, 2027",
       committee: "https://ieeevr.org/2027/committees/standardization-committee/",
-      summary: "Details to be announced. See the IEEE VR 2027 Standardization Committee page for updates.",
-      people: "Organized by the IEEE VR 2027 Standardization Committee",
+      summary:
+        "Tutorials, panels and themed sessions on XR standardization are planned; details of activities at IEEE VR 2027 will be announced soon.",
+      people:
+        "Organized by the IEEE VR 2027 XR/VR Standardization Committee · Chairs: Takeshi Kurata (AIST, Japan), Jen-Shuo Liu (Columbia University, USA)",
     },
     {
       id: "ismar2026",
