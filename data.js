@@ -31,10 +31,8 @@ window.XRSTAND = {
       date: "2027-02-27", // conference start; set to the event day once announced
       dateText: "February 27 – March 3, 2027",
       committee: "https://ieeevr.org/2027/committees/standardization-committee/",
-      summary:
-        "Tutorials, panels and themed sessions on XR standardization are planned; details of activities at IEEE VR 2027 will be announced soon.",
-      people:
-        "Organized by the IEEE VR 2027 XR/VR Standardization Committee · Chairs: Takeshi Kurata (AIST, Japan), Jen-Shuo Liu (Columbia University, USA)",
+      summary: "Details of activities at IEEE VR 2027 will be announced soon.",
+      people: "Organized by the IEEE VR 2027 XR/VR Standardization Committee",
     },
     {
       id: "ismar2026",
